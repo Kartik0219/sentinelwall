@@ -13,6 +13,10 @@ pinned: false
 
 # SentinelWall
 
+**What it does:** takes Microsoft Defender for Cloud / Azure Monitor style alerts, checks them against a YAML risk matrix and blocks the offending external IP through the configured firewall driver (`ufw` or `iptables`, or a mock driver that only records the block for demos), so a SOC analyst gets fast, logged containment instead of a manual block.
+
+**MITRE ATT&CK:** SentinelWall responds to alerts rather than detecting techniques itself. Its default policies act on alerts named for brute force and anomalous SSH logins (T1110 Brute Force), and the block it applies is the M1037 Filter Network Traffic mitigation.
+
 A hybrid-cloud incident response & containment agent — a small Cloud SOAR (Security
 Orchestration, Automation, and Response) utility that ingests Microsoft Defender for
 Cloud / Azure Monitor style alerts, scores them against a local risk matrix, and
